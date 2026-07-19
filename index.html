@@ -1004,6 +1004,44 @@
       font-family: 'QuattrocentoSans', sans-serif;
       font-weight: 700;
     }
+    .stripe-links {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .stripe-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 18px;
+      border: 1px solid var(--gray-light);
+      border-radius: 14px;
+      color: var(--teal-dark);
+      text-decoration: none;
+      background: var(--cream);
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+    .stripe-link:hover,
+    .stripe-link:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: 0 8px 24px rgba(44,107,107,0.12);
+      outline: none;
+    }
+    .stripe-link strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+    .stripe-link small {
+      color: var(--gray);
+      font-size: 0.8rem;
+    }
+    .stripe-link-arrow {
+      color: var(--gold-dark);
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
     .modal-btn { width: 100%; margin-top: 20px; }
     .address-block {
       background: var(--cream);
@@ -1372,7 +1410,7 @@
           Can I set up recurring monthly donations?
           <span class="faq-toggle">+</span>
         </div>
-        <div class="faq-answer">Yes! Monthly giving is one of the best ways to support our work. When online donations are live, you'll be able to set up automatic monthly contributions. For now, contact us at (515) 981-3565 to arrange recurring donations.</div>
+        <div class="faq-answer">Yes! Monthly giving is one of the best ways to support our work. Open the online donation options to view available recurring choices through Stripe, or contact us at (515) 981-3565 for help arranging a monthly gift.</div>
       </div>
       <div class="faq-item">
         <div class="faq-question" onclick="toggleFaq(this)">
@@ -1456,13 +1494,27 @@
     <div class="modal">
       <div class="modal-header">
         <h3>Complete Your Donation</h3>
-        <p>Online donations are almost ready!</p>
+        <p>Secure payment options powered by Stripe</p>
         <button class="modal-close" onclick="closeModal('setupModal')">&times;</button>
       </div>
       <div class="modal-body">
         <div class="modal-section">
-          <h4>&#128179; Online Donations Coming Soon</h4>
-          <p>We're setting up our secure payment processing. In the meantime, you can still make your gift in these ways:</p>
+          <h4>&#128179; Choose a Stripe Option</h4>
+          <p id="selectedDonationMessage">Choose a secure Stripe destination to continue.</p>
+          <div class="stripe-links">
+            <a class="stripe-link" href="https://checkout.stripe.com" target="_blank" rel="noopener noreferrer">
+              <span><strong>Checkout</strong><small>checkout.stripe.com</small></span>
+              <span class="stripe-link-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="stripe-link" href="https://buy.stripe.com" target="_blank" rel="noopener noreferrer">
+              <span><strong>Payment Links</strong><small>buy.stripe.com</small></span>
+              <span class="stripe-link-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="stripe-link" href="https://billing.stripe.com" target="_blank" rel="noopener noreferrer">
+              <span><strong>Customer Portal</strong><small>billing.stripe.com</small></span>
+              <span class="stripe-link-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
         </div>
         <div class="modal-section">
           <h4>&#128222; Call to Donate</h4>
@@ -1482,10 +1534,7 @@
           <p>Questions about donating? Contact us at:</p>
           <p><strong><a href="mailto:cbds@continuedblessings.org" style="color: var(--teal);">cbds@continuedblessings.org</a></strong></p>
         </div>
-        <div class="modal-section">
-          <p style="text-align:center; font-size:0.85rem;">Online donations via credit/debit card will be available soon. Thank you for your patience and generosity!</p>
-        </div>
-        <button class="btn btn-teal modal-btn" onclick="closeModal('setupModal')">Got It</button>
+        <button class="btn btn-teal modal-btn" onclick="closeModal('setupModal')">Close</button>
       </div>
     </div>
   </div>
@@ -1613,6 +1662,10 @@
   <script>
     // Modal functions
     function openSetupModal(amount) {
+      const donationMessage = document.getElementById('selectedDonationMessage');
+      donationMessage.textContent = amount
+        ? 'Continue with Stripe for your $' + amount + ' gift.'
+        : 'Choose a secure Stripe destination to continue.';
       document.getElementById('setupModal').classList.add('active');
       document.body.style.overflow = 'hidden';
     }
