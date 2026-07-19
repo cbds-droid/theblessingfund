@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Blessing Fund — Support Our Seniors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Liter:wght@400;700&family=QuattrocentoSans:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal: #2c6b6b;
+      --teal-dark: #1d4f4f;
+      --teal-light: #3d8a8a;
+      --gold: #c9a84c;
+      --gold-light: #e8d68a;
+      --gold-dark: #a88b3a;
+      --cream: #FAF8F5;
+      --cream-warm: #F5F0E8;
+      --white: #FFFFFF;
+      --charcoal: #2a2a2a;
+      --gray: #6B6B6B;
+      --gray-light: #E5E5E5;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'QuattrocentoSans', sans-serif;
+      color: var(--charcoal);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Liter', serif; }
+
+    /* ========== ANIMATIONS ========== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-60px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(60px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+
+    /* ========== NAVBAR ========== */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+      padding: 0 5%;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 4px 20px rgba(44,107,107,0.3);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .nav-logo img {
+      height: 48px;
+      width: auto;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+    }
+    .nav-logo span {
+      color: var(--gold);
+      font-family: 'Liter', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: color 0.3s;
+      text-transform: uppercase;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-donate {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: var(--charcoal) !important;
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-weight: 700 !important;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(201,168,76,0.3);
+    }
+    .nav-donate:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(201,168,76,0.5);
+    }
+    .nav-donate::after { display: none !important; }
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-image {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url('img-hero.jpg') center/cover no-repeat;
+    }
+    .hero-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(135deg, rgba(29,79,79,0.92) 0%, rgba(44,107,107,0.85) 50%, rgba(44,107,107,0.6) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 140px 5% 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .hero-left {
+      animation: fadeInUp 1s ease;
+    }
+    .hero-logo {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      margin-bottom: 24px;
+      object-fit: cover;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero-subtitle {
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      color: var(--gold-light);
+      margin-bottom: 16px;
+      font-weight: 400;
+    }
+    .hero-desc {
+      color: rgba(255,255,255,0.8);
+      font-size: 1.05rem;
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero-right {
+      display: flex;
+      justify-content: center;
+      animation: fadeIn 1.2s ease 0.3s both;
+    }
+    .hero-card {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 420px;
+      text-align: center;
+    }
+    .hero-card-icon {
+      font-size: 3rem;
+      margin-bottom: 16px;
+    }
+    .hero-card h3 {
+      color: var(--gold);
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+    .hero-card p {
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+    }
+
+    /* ========== BUTTONS ========== */
+    .btn {
+      padding: 16px 40px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      font-family: 'QuattrocentoSans', sans-serif;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: var(--charcoal);
+      box-shadow: 0 4px 20px rgba(201,168,76,0.4);
+    }
+    .btn-gold:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(201,168,76,0.5);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 2px solid var(--gold);
+    }
+    .btn-outline:hover {
+      background: var(--gold);
+      color: var(--charcoal);
+    }
+    .btn-teal {
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+      color: var(--white);
+      box-shadow: 0 4px 20px rgba(44,107,107,0.3);
+    }
+    .btn-teal:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(44,107,107,0.4);
+    }
+
+    /* ========== STATS BAR ========== */
+    .stats-bar {
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+      padding: 50px 5%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      text-align: center;
+      border-top: 3px solid var(--gold);
+      border-bottom: 3px solid var(--gold);
+    }
+    .stat-item { animation: fadeInUp 0.6s ease; }
+    .stat-item:nth-child(2) { animation-delay: 0.1s; animation-fill-mode: both; }
+    .stat-item:nth-child(3) { animation-delay: 0.2s; animation-fill-mode: both; }
+    .stat-item:nth-child(4) { animation-delay: 0.3s; animation-fill-mode: both; }
+    .stat-item h3 {
+      font-size: 2.8rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .stat-item p {
+      color: var(--white);
+      font-size: 0.875rem;
+      font-weight: 600;
+      opacity: 0.9;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    /* ========== SECTIONS ========== */
+    .section {
+      padding: 100px 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .section-title h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--teal-dark);
+      margin-bottom: 16px;
+    }
+    .section-title h2 span { color: var(--gold); }
+    .section-title p {
+      color: var(--gray);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .gold-line {
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      margin: 20px auto;
+      border-radius: 2px;
+    }
+    .teal-line {
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--teal), var(--teal-light));
+      margin: 20px auto;
+      border-radius: 2px;
+    }
+
+    /* ========== ABOUT / STORY ========== */
+    .about-section {
+      background: var(--cream);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .about-image {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(44,107,107,0.15);
+      position: relative;
+    }
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s;
+    }
+    .about-image:hover img { transform: scale(1.03); }
+    .about-image::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      border: 3px solid var(--gold);
+      border-radius: 20px;
+      margin: -12px 12px 12px -12px;
+      pointer-events: none;
+    }
+    .about-content h3 {
+      font-size: 2rem;
+      color: var(--teal-dark);
+      margin-bottom: 20px;
+    }
+    .about-content p {
+      color: var(--gray);
+      margin-bottom: 16px;
+      line-height: 1.8;
+    }
+    .quote-box {
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+      border-left: 5px solid var(--gold);
+      border-radius: 0 16px 16px 0;
+      padding: 24px 28px;
+      margin: 24px 0;
+    }
+    .quote-box p {
+      color: var(--white);
+      font-style: italic;
+      font-size: 1.1rem;
+      margin: 0;
+    }
+    .quote-box .author {
+      color: var(--gold);
+      font-weight: 700;
+      margin-top: 12px;
+      font-style: normal;
+    }
+
+    /* ========== IMPACT ========== */
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .impact-card {
+      background: var(--white);
+      padding: 40px 32px;
+      border-radius: 20px;
+      text-align: center;
+      border-top: 5px solid var(--teal);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+      transition: all 0.4s;
+    }
+    .impact-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 50px rgba(44,107,107,0.15);
+      border-top-color: var(--gold);
+    }
+    .impact-icon {
+      width: 72px;
+      height: 72px;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 2rem;
+      box-shadow: 0 6px 20px rgba(44,107,107,0.3);
+    }
+    .impact-card:nth-child(2) .impact-icon {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      box-shadow: 0 6px 20px rgba(201,168,76,0.3);
+    }
+    .impact-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+      color: var(--teal-dark);
+    }
+    .impact-card p {
+      color: var(--gray);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* ========== HOW IT WORKS ========== */
+    .how-section { background: var(--cream); }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .step-card {
+      text-align: center;
+      padding: 32px 24px;
+      position: relative;
+    }
+    .step-number {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0 auto 20px;
+      box-shadow: 0 6px 20px rgba(44,107,107,0.3);
+      position: relative;
+      z-index: 2;
+    }
+    .step-card:nth-child(even) .step-number {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      box-shadow: 0 6px 20px rgba(201,168,76,0.3);
+    }
+    .step-card::after {
+      content: '';
+      position: absolute;
+      top: 32px;
+      right: -24px;
+      width: 48px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--teal), var(--gold));
+    }
+    .step-card:last-child::after { display: none; }
+    .step-card h4 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--teal-dark);
+    }
+    .step-card p {
+      color: var(--gray);
+      font-size: 0.875rem;
+    }
+
+    /* ========== DONATE SECTION ========== */
+    .donate-section {
+      background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .donate-section::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(201,168,76,0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .donate-section::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; left: -100px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .donate-section .section-title h2,
+    .donate-section .section-title p { color: var(--white); }
+    .donate-section .section-title p { opacity: 0.8; }
+
+    .donation-tiers {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+      position: relative;
+      z-index: 2;
+    }
+    .tier-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 20px;
+      padding: 32px 16px;
+      text-align: center;
+      transition: all 0.4s;
+      cursor: pointer;
+      backdrop-filter: blur(5px);
+    }
+    .tier-card:hover {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.12);
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .tier-amount {
+      font-family: 'Liter', serif;
+      font-size: 2.8rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .tier-label {
+      color: var(--white);
+      font-size: 0.95rem;
+      margin: 8px 0 12px;
+      font-weight: 600;
+    }
+    .tier-desc {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.8rem;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+    .tier-btn {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: var(--charcoal);
+      border: none;
+      padding: 12px 20px;
+      border-radius: 50px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'QuattrocentoSans', sans-serif;
+      font-size: 0.85rem;
+      width: 100%;
+    }
+    .tier-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(201,168,76,0.4);
+    }
+    .featured-tier {
+      border-color: var(--gold) !important;
+      background: rgba(201,168,76,0.15) !important;
+      position: relative;
+      transform: translateY(-10px);
+    }
+    .featured-tier::before {
+      content: 'MOST POPULAR';
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: var(--charcoal);
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 20px;
+      letter-spacing: 1.5px;
+      white-space: nowrap;
+    }
+
+    .custom-donation {
+      text-align: center;
+      margin-top: 40px;
+      padding: 32px;
+      border: 2px dashed rgba(201,168,76,0.25);
+      border-radius: 20px;
+      position: relative;
+      z-index: 2;
+    }
+    .custom-donation p {
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 16px;
+    }
+    .security-note {
+      text-align: center;
+      margin-top: 24px;
+      color: rgba(255,255,255,0.35);
+      font-size: 0.8rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ========== WAYS TO GIVE ========== */
+    .ways-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .way-card {
+      background: var(--cream);
+      padding: 40px 32px;
+      border-radius: 20px;
+      text-align: center;
+      transition: all 0.4s;
+      border: 2px solid transparent;
+    }
+    .way-card:hover {
+      border-color: var(--teal);
+      box-shadow: 0 15px 40px rgba(44,107,107,0.1);
+      transform: translateY(-5px);
+    }
+    .way-icon {
+      font-size: 3rem;
+      margin-bottom: 16px;
+      display: inline-block;
+      animation: float 3s ease-in-out infinite;
+    }
+    .way-card:nth-child(2) .way-icon { animation-delay: 0.5s; }
+    .way-card:nth-child(3) .way-icon { animation-delay: 1s; }
+    .way-card:nth-child(4) .way-icon { animation-delay: 0.3s; }
+    .way-card:nth-child(5) .way-icon { animation-delay: 0.8s; }
+    .way-card:nth-child(6) .way-icon { animation-delay: 1.3s; }
+    .way-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+      color: var(--teal-dark);
+    }
+    .way-card p {
+      color: var(--gray);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+    .way-link {
+      color: var(--teal);
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.875rem;
+      cursor: pointer;
+      position: relative;
+    }
+    .way-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+    .way-link:hover::after { width: 100%; }
+
+    /* ========== STORIES ========== */
+    .stories-section { background: var(--cream); }
+    .stories-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+    .story-card {
+      background: var(--white);
+      padding: 40px;
+      border-radius: 20px;
+      border-left: 5px solid var(--gold);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+      transition: all 0.3s;
+    }
+    .story-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    }
+    .story-quote {
+      font-family: 'Liter', serif;
+      font-size: 1.15rem;
+      color: var(--teal-dark);
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+    .story-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .story-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--white);
+      font-size: 1.1rem;
+    }
+    .story-card:nth-child(2) .story-avatar {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    }
+    .story-author-info h4 {
+      font-size: 0.95rem;
+      font-family: 'QuattrocentoSans', sans-serif;
+      font-weight: 700;
+      color: var(--teal-dark);
+    }
+    .story-author-info p {
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+
+    /* ========== FAQ ========== */
+    .faq-list {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--gray-light);
+      padding: 24px 0;
+      transition: all 0.3s;
+    }
+    .faq-item:hover { background: var(--cream); margin: 0 -20px; padding: 24px 20px; border-radius: 12px; }
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--teal-dark);
+    }
+    .faq-toggle {
+      font-size: 1.8rem;
+      color: var(--gold);
+      transition: transform 0.3s, color 0.3s;
+      flex-shrink: 0;
+      margin-left: 16px;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--cream);
+    }
+    .faq-item.active .faq-toggle {
+      transform: rotate(45deg);
+      background: var(--gold);
+      color: var(--white);
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s, padding 0.4s;
+      color: var(--gray);
+    }
+    .faq-item.active .faq-answer {
+      max-height: 300px;
+      padding-top: 16px;
+    }
+
+    /* ========== CTA BANNER ========== */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 50%, var(--teal-dark) 100%);
+      padding: 100px 5%;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .cta-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .cta-content h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+    .cta-content h2 span { color: var(--gold); }
+    .cta-content p {
+      color: rgba(255,255,255,0.75);
+      font-size: 1.1rem;
+      margin-bottom: 40px;
+    }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      background: linear-gradient(135deg, var(--teal-dark) 0%, #1a3a3a 100%);
+      color: var(--white);
+      padding: 60px 5% 30px;
+      border-top: 4px solid var(--gold);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-brand img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin-bottom: 16px;
+      border: 3px solid var(--gold);
+    }
+    .footer-brand h3 {
+      color: var(--gold);
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+    .footer-brand p {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.875rem;
+      line-height: 1.7;
+    }
+    .footer-links h4 {
+      color: var(--gold);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+      font-family: 'QuattrocentoSans', sans-serif;
+      font-weight: 700;
+    }
+    .footer-links ul { list-style: none; }
+    .footer-links li { margin-bottom: 12px; }
+    .footer-links a {
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      margin-top: 48px;
+      padding-top: 24px;
+      text-align: center;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.8rem;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ========== MODALS ========== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(29,79,79,0.7);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(5px);
+    }
+    .modal-overlay.active { display: flex; }
+    .modal {
+      background: var(--white);
+      border-radius: 20px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      animation: modalIn 0.3s ease;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(-30px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-header {
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+      color: var(--white);
+      padding: 28px 32px;
+      border-radius: 20px 20px 0 0;
+      position: relative;
+    }
+    .modal-header h3 {
+      color: var(--gold);
+      font-size: 1.4rem;
+    }
+    .modal-header p {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9rem;
+      margin-top: 4px;
+      font-family: 'QuattrocentoSans', sans-serif;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      background: rgba(255,255,255,0.15);
+      border: none;
+      color: var(--gold);
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+    .modal-close:hover { background: rgba(255,255,255,0.3); }
+    .modal-body { padding: 32px; }
+    .modal-body p, .modal-body li {
+      color: var(--gray);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    .modal-body ul { padding-left: 20px; margin: 16px 0; }
+    .modal-body li { margin-bottom: 8px; }
+    .modal-body strong { color: var(--teal-dark); }
+    .modal-section {
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--gray-light);
+    }
+    .modal-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .modal-section h4 {
+      color: var(--teal-dark);
+      font-size: 1rem;
+      margin-bottom: 12px;
+      font-family: 'QuattrocentoSans', sans-serif;
+      font-weight: 700;
+    }
+    .modal-btn { width: 100%; margin-top: 20px; }
+    .address-block {
+      background: var(--cream);
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin: 12px 0;
+      border-left: 4px solid var(--gold);
+    }
+    .address-block p { color: var(--teal-dark) !important; font-weight: 700; margin: 0; }
+    .phone-number {
+      color: var(--teal);
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+      margin: 8px 0;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 1024px) {
+      .donation-tiers { grid-template-columns: repeat(3, 1fr); }
+      .impact-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-content { grid-template-columns: 1fr; gap: 40px; }
+      .about-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .mobile-toggle { display: block; }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .donation-tiers { grid-template-columns: repeat(2, 1fr); }
+      .impact-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .steps-grid .step-card::after { display: none; }
+      .ways-grid { grid-template-columns: 1fr; }
+      .stories-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .hero { padding-top: 80px; }
+    }
+    @media (max-width: 480px) {
+      .stats-bar { grid-template-columns: 1fr 1fr; gap: 16px; }
+      .donation-tiers { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .btn { padding: 14px 28px; font-size: 0.9rem; }
+      .featured-tier { transform: none; }
+    }
+
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar">
+    <a href="#" class="nav-logo">
+      <img src="logo.png" alt="Continued Blessing Insignia">
+      <span>The Blessing Fund</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#our-story">Our Story</a></li>
+      <li><a href="#impact">Impact</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#donate">Donate</a></li>
+      <li><a href="#ways-to-give">Ways to Give</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#donate" class="nav-donate">Donate Now</a></li>
+    </ul>
+    <button class="mobile-toggle" onclick="toggleMobile()">&#9776;</button>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero">
+    <div class="hero-image"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-left">
+        <img src="logo.png" alt="Continued Blessing Insignia" class="hero-logo">
+        <h1>Every Senior Deserves a <span>Blessing</span></h1>
+        <p class="hero-subtitle">The Blessing Fund by Continued Blessing Senior Delivery</p>
+        <p class="hero-desc">Your donation helps provide free and discounted delivery services, essential supplies, and emergency assistance to seniors in need across Des Moines and beyond. Together, we can ensure no senior is left behind.</p>
+        <div class="hero-btns">
+          <a href="#donate" class="btn btn-gold">Donate Now</a>
+          <a href="#our-story" class="btn btn-outline">Our Story</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-card">
+          <div class="hero-card-icon">&#128150;</div>
+          <h3>Make a Difference Today</h3>
+          <p>Your gift of $25, $50, $100 or more directly helps a senior receive the care, meals, and supplies they need to live with dignity.</p>
+          <a href="#donate" class="btn btn-gold" style="width:100%;justify-content:center;">Give Today</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STATS BAR ========== -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <h3>500+</h3>
+      <p>Seniors Served</p>
+    </div>
+    <div class="stat-item">
+      <h3>$50K</h3>
+      <p>Fundraising Goal</p>
+    </div>
+    <div class="stat-item">
+      <h3>100%</h3>
+      <p>Stays Local</p>
+    </div>
+    <div class="stat-item">
+      <h3>24/7</h3>
+      <p>Emergency Response</p>
+    </div>
+  </div>
+
+  <!-- ========== OUR STORY ========== -->
+  <section class="section about-section" id="our-story">
+    <div class="about-grid">
+      <div class="about-image animate-on-scroll">
+        <img src="img-care.jpg" alt="Compassionate care for seniors">
+      </div>
+      <div class="about-content animate-on-scroll delay-1">
+        <div class="teal-line" style="margin:0 0 20px 0;"></div>
+        <h3>We Are Family Helping Family</h3>
+        <p>Continued Blessing Senior Delivery was founded by a CNA with over 15 years of hands-on experience caring for Iowa's elderly. After witnessing seniors struggle with transportation, meal access, and isolation, she knew there had to be a better way.</p>
+        <p>The Blessing Fund is our commitment to ensuring that <strong>no senior is left behind</strong> — regardless of their ability to pay. Through charitable donations and community support, we provide a revolving line of credit for low-income and fixed-income seniors.</p>
+        <div class="quote-box">
+          <p>"No senior should ever have to choose between buying groceries and buying medication. The Blessing Fund exists so that choice never has to be made."</p>
+          <p class="author">— The Blessing Fund Promise</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== IMPACT ========== -->
+  <section class="section" id="impact">
+    <div class="section-title animate-on-scroll">
+      <h2>Your Gift Creates <span>Real Impact</span></h2>
+      <div class="gold-line"></div>
+      <p>Every dollar goes directly to supporting seniors in our community who need it most. No overhead. No bureaucracy. Just real help.</p>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-card animate-on-scroll">
+        <div class="impact-icon">&#128666;</div>
+        <h3>Free Deliveries</h3>
+        <p>Emergency medication, groceries, and essential items delivered at no cost to seniors facing financial hardship.</p>
+      </div>
+      <div class="impact-card animate-on-scroll delay-1">
+        <div class="impact-icon">&#127968;</div>
+        <h3>Safe at Home</h3>
+        <p>Helping seniors age safely and independently in their own homes by removing transportation and access barriers.</p>
+      </div>
+      <div class="impact-card animate-on-scroll delay-2">
+        <div class="impact-icon">&#128109;</div>
+        <h3>Family Peace of Mind</h3>
+        <p>Providing relief to families who worry about their loved ones getting the supplies and care they need every day.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== COMMUNITY IMAGE BREAK ========== -->
+  <div style="max-width:1200px;margin:0 auto;padding:0 5% 60px;">
+    <div class="animate-on-scroll" style="border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(44,107,107,0.15);">
+      <img src="img-community.jpg" alt="Seniors enjoying community together" style="width:100%;height:auto;display:block;">
+    </div>
+  </div>
+
+  <!-- ========== HOW IT WORKS ========== -->
+  <section class="section how-section" id="how-it-works">
+    <div class="section-title animate-on-scroll">
+      <h2>How <span>The Blessing Fund</span> Works</h2>
+      <div class="gold-line"></div>
+      <p>A simple, transparent process from your donation to a senior's door.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card animate-on-scroll">
+        <div class="step-number">1</div>
+        <h4>You Give</h4>
+        <p>Make a secure donation online, by phone, or by mail. Every amount makes a difference.</p>
+      </div>
+      <div class="step-card animate-on-scroll delay-1">
+        <div class="step-number">2</div>
+        <h4>We Verify</h4>
+        <p>Our team reviews applications from seniors in need to ensure funds reach those who qualify.</p>
+      </div>
+      <div class="step-card animate-on-scroll delay-2">
+        <div class="step-number">3</div>
+        <h4>We Deliver</h4>
+        <p>Approved seniors receive free or heavily discounted delivery services and essential supplies.</p>
+      </div>
+      <div class="step-card animate-on-scroll delay-3">
+        <div class="step-number">4</div>
+        <h4>You See Impact</h4>
+        <p>Receive updates on how your donation helped real seniors in the Des Moines community.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SENIOR IMAGE + QUOTE ========== -->
+  <div style="background:var(--cream);padding:0 0 80px;">
+    <div style="max-width:1200px;margin:0 auto;padding:0 5%;">
+      <div class="animate-on-scroll" style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:var(--white);border-radius:20px;overflow:hidden;box-shadow:0 15px 50px rgba(0,0,0,0.08);">
+        <img src="img-senior.jpg" alt="Senior enjoying peaceful moment at home" style="width:100%;height:100%;object-fit:cover;display:block;min-height:300px;">
+        <div style="padding:40px;">
+          <div class="gold-line" style="margin:0 0 20px 0;"></div>
+          <p style="font-family:'Liter',serif;font-size:1.4rem;color:var(--teal-dark);line-height:1.6;margin-bottom:20px;">"The Blessing Fund didn't just deliver my groceries. They delivered dignity, kindness, and the reminder that someone still cares."</p>
+          <p style="color:var(--gold);font-weight:700;">— Eleanor M., Des Moines</p>
+          <p style="color:var(--gray);font-size:0.85rem;margin-top:8px;">Blessing Fund Recipient since 2025</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== DONATE SECTION ========== -->
+  <section class="section donate-section" id="donate">
+    <div class="section-title animate-on-scroll">
+      <h2>Choose Your <span>Gift Amount</span></h2>
+      <div class="gold-line"></div>
+      <p>Select a donation tier below or enter a custom amount. All donations are tax-deductible.</p>
+    </div>
+
+    <div class="donation-tiers">
+      <div class="tier-card animate-on-scroll" onclick="openSetupModal(25)">
+        <div class="tier-amount">$25</div>
+        <div class="tier-label">Neighbor</div>
+        <div class="tier-desc">Covers one local delivery for a senior in need</div>
+        <button class="tier-btn">Select $25</button>
+      </div>
+      <div class="tier-card animate-on-scroll delay-1" onclick="openSetupModal(50)">
+        <div class="tier-amount">$50</div>
+        <div class="tier-label">Friend</div>
+        <div class="tier-desc">Provides a week of grocery deliveries</div>
+        <button class="tier-btn">Select $50</button>
+      </div>
+      <div class="tier-card featured-tier animate-on-scroll delay-2" onclick="openSetupModal(100)">
+        <div class="tier-amount">$100</div>
+        <div class="tier-label">Guardian</div>
+        <div class="tier-desc">Funds emergency prescription delivery</div>
+        <button class="tier-btn">Select $100</button>
+      </div>
+      <div class="tier-card animate-on-scroll delay-3" onclick="openSetupModal(250)">
+        <div class="tier-amount">$250</div>
+        <div class="tier-label">Champion</div>
+        <div class="tier-desc">Sponsors a senior's monthly essentials</div>
+        <button class="tier-btn">Select $250</button>
+      </div>
+      <div class="tier-card animate-on-scroll delay-4" onclick="openSetupModal(500)">
+        <div class="tier-amount">$500</div>
+        <div class="tier-label">Blessing</div>
+        <div class="tier-desc">Transforms a senior's entire quarter</div>
+        <button class="tier-btn">Select $500</button>
+      </div>
+    </div>
+
+    <div class="custom-donation animate-on-scroll">
+      <p>Want to give a different amount? Every dollar helps.</p>
+      <button class="btn btn-outline" onclick="openSetupModal()" style="color:var(--gold);border-color:var(--gold);">Enter Custom Amount</button>
+    </div>
+
+    <p class="security-note">&#128274; Secure donation processing. Your information is encrypted and never shared.</p>
+  </section>
+
+  <!-- ========== WAYS TO GIVE ========== -->
+  <section class="section" id="ways-to-give">
+    <div class="section-title animate-on-scroll">
+      <h2>More Ways to <span>Give</span></h2>
+      <div class="gold-line"></div>
+      <p>Choose the giving option that works best for you.</p>
+    </div>
+    <div class="ways-grid">
+      <div class="way-card animate-on-scroll">
+        <div class="way-icon">&#128179;</div>
+        <h3>Online Donation</h3>
+        <p>Give securely with your credit or debit card. One-time or monthly recurring gifts available.</p>
+        <a class="way-link" onclick="openSetupModal()">Donate Online &rarr;</a>
+      </div>
+      <div class="way-card animate-on-scroll delay-1">
+        <div class="way-icon">&#128222;</div>
+        <h3>Call to Donate</h3>
+        <p>Speak directly with our team to make your gift over the phone. We're here to help.</p>
+        <a class="way-link" onclick="openPhoneModal()">Call (515) 981-3565 &rarr;</a>
+      </div>
+      <div class="way-card animate-on-scroll delay-2">
+        <div class="way-icon">&#9993;</div>
+        <h3>Mail a Check</h3>
+        <p>Send your donation by mail to our Des Moines office. Make checks payable to The Blessing Fund.</p>
+        <a class="way-link" onclick="openMailModal()">Get Mailing Address &rarr;</a>
+      </div>
+      <div class="way-card animate-on-scroll">
+        <div class="way-icon">&#127970;</div>
+        <h3>Corporate Giving</h3>
+        <p>Partner with us through sponsorships, matching gifts, or employee donation programs.</p>
+        <a class="way-link" onclick="openCorporateModal()">Learn More &rarr;</a>
+      </div>
+      <div class="way-card animate-on-scroll delay-1">
+        <div class="way-icon">&#128276;</div>
+        <h3>Planned Giving</h3>
+        <p>Include The Blessing Fund in your estate planning and leave a lasting legacy for seniors.</p>
+        <a class="way-link" onclick="openContactModal()">Contact Us &rarr;</a>
+      </div>
+      <div class="way-card animate-on-scroll delay-2">
+        <div class="way-icon">&#127873;</div>
+        <h3>In-Kind Donations</h3>
+        <p>Donate goods, services, or volunteer your time to directly support senior deliveries.</p>
+        <a class="way-link" onclick="openContactModal()">Learn More &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STORIES ========== -->
+  <section class="section stories-section" id="stories">
+    <div class="section-title animate-on-scroll">
+      <h2>Lives <span>Changed</span></h2>
+      <div class="gold-line"></div>
+      <p>Real stories from seniors and families touched by The Blessing Fund.</p>
+    </div>
+    <div class="stories-grid">
+      <div class="story-card animate-on-scroll">
+        <p class="story-quote">"I didn't know how I was going to get my medications after my car broke down. The Blessing Fund didn't just deliver my prescriptions — they gave me peace of mind."</p>
+        <div class="story-author">
+          <div class="story-avatar">M</div>
+          <div class="story-author-info">
+            <h4>Margaret T.</h4>
+            <p>Des Moines, IA | Blessing Fund Recipient</p>
+          </div>
+        </div>
+      </div>
+      <div class="story-card animate-on-scroll delay-1">
+        <p class="story-quote">"Knowing there's someone looking out for our seniors makes all the difference. I donate monthly because I've seen firsthand how it helps my neighbors."</p>
+        <div class="story-author">
+          <div class="story-avatar">J</div>
+          <div class="story-author-info">
+            <h4>James R.</h4>
+            <p>Des Moines, IA | Monthly Donor</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FAQ ========== -->
+  <section class="section" id="faq">
+    <div class="section-title animate-on-scroll">
+      <h2>Frequently Asked <span>Questions</span></h2>
+      <div class="gold-line"></div>
+      <p>Have questions about donating? We've got answers.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Is my donation tax-deductible?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">Yes! The Blessing Fund operates under Continued Blessing Senior Delivery, LLC's charitable program. All donations are tax-deductible to the fullest extent allowed by law. You will receive a receipt for your records.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          How is my donation used?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">100% of your donation stays local and goes directly to supporting seniors in the Des Moines area. Funds cover free and discounted delivery services, emergency medication delivery, essential supplies, and operational costs of The Blessing Fund program.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Can I set up recurring monthly donations?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">Yes! Monthly giving is one of the best ways to support our work. When online donations are live, you'll be able to set up automatic monthly contributions. For now, contact us at (515) 981-3565 to arrange recurring donations.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Can my employer match my donation?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">Many employers offer matching gift programs that can double or even triple your donation. Check with your HR department to see if your company participates. Contact us for any paperwork needed to process matching gifts.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          How do seniors apply for assistance?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">Seniors can apply for The Blessing Fund assistance through our website at continuedblessing.org. The application reviews income, living situation, and need to determine eligibility for free or discounted services.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Is my personal information secure?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">Absolutely. We use industry-standard encryption and security practices. Your personal and payment information is never shared with third parties. Our payment processing is handled securely through Stripe, a PCI-compliant payment processor.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA BANNER ========== -->
+  <section class="cta-banner">
+    <div class="cta-content">
+      <h2>Be a <span>Blessing</span> Today</h2>
+      <p>Your generosity changes lives. Every donation — no matter the size — helps a senior in need receive the essential deliveries and support they deserve.</p>
+      <a href="#donate" class="btn btn-gold" style="font-size: 1.1rem; padding: 18px 48px;">Make Your Donation</a>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="logo.png" alt="Continued Blessing Insignia">
+        <h3>The Blessing Fund</h3>
+        <p>A program of Continued Blessing Senior Delivery, LLC<br><br>
+        309 Court Ave Ste 820 #548214<br>
+        Des Moines, IA 50309<br><br>
+        <strong style="color: var(--gold);">cbds@continuedblessings.org</strong><br>
+        (515) 981-3565</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#impact">Our Impact</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#donate">Donate</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#" onclick="openCorporateModal(); return false;">Corporate Giving</a></li>
+          <li><a href="#" onclick="openContactModal(); return false;">Contact Us</a></li>
+          <li><a href="https://continuedblessing.org" target="_blank">Main Website</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:5159813565">(515) 981-3565</a></li>
+          <li><a href="mailto:cbds@continuedblessings.org">cbds@continuedblessings.org</a></li>
+          <li><a href="#" onclick="openMailModal(); return false;">Mailing Address</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Continued Blessing Senior Delivery, LLC. All rights reserved. | The Blessing Fund is a charitable program of Continued Blessing Senior Delivery, LLC.<br>
+      309 Court Ave Ste 820 #548214, Des Moines, IA 50309</p>
+    </div>
+  </footer>
+
+  <!-- ========== SETUP MODAL ========== -->
+  <div class="modal-overlay" id="setupModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Complete Your Donation</h3>
+        <p>Online donations are almost ready!</p>
+        <button class="modal-close" onclick="closeModal('setupModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section">
+          <h4>&#128179; Online Donations Coming Soon</h4>
+          <p>We're setting up our secure payment processing. In the meantime, you can still make your gift in these ways:</p>
+        </div>
+        <div class="modal-section">
+          <h4>&#128222; Call to Donate</h4>
+          <p>Speak directly with our team:</p>
+          <a href="tel:5159813565" class="phone-number">(515) 981-3565</a>
+          <p style="margin-top:8px;">Monday - Friday, 9:00 AM - 5:00 PM CST</p>
+        </div>
+        <div class="modal-section">
+          <h4>&#9993; Mail a Check</h4>
+          <p>Make checks payable to <strong>Continued Blessing Senior Delivery, LLC</strong><br>Attn: The Blessing Fund</p>
+          <div class="address-block">
+            <p>309 Court Ave Ste 820 #548214<br>Des Moines, IA 50309</p>
+          </div>
+        </div>
+        <div class="modal-section">
+          <h4>&#128231; Email Us</h4>
+          <p>Questions about donating? Contact us at:</p>
+          <p><strong><a href="mailto:cbds@continuedblessings.org" style="color: var(--teal);">cbds@continuedblessings.org</a></strong></p>
+        </div>
+        <div class="modal-section">
+          <p style="text-align:center; font-size:0.85rem;">Online donations via credit/debit card will be available soon. Thank you for your patience and generosity!</p>
+        </div>
+        <button class="btn btn-teal modal-btn" onclick="closeModal('setupModal')">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== PHONE MODAL ========== -->
+  <div class="modal-overlay" id="phoneModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Call to Donate</h3>
+        <p>We're here to help you give</p>
+        <button class="modal-close" onclick="closeModal('phoneModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section" style="text-align:center;">
+          <p style="font-size:1.1rem; margin-bottom:8px;">Speak directly with our team</p>
+          <a href="tel:5159813565" class="phone-number">(515) 981-3565</a>
+          <p style="margin-top:16px;"><strong>Hours:</strong><br>Monday - Friday: 9:00 AM - 5:00 PM CST<br>Saturday: 10:00 AM - 2:00 PM CST</p>
+        </div>
+        <div class="modal-section">
+          <p style="text-align:center;">When you call, please have ready:</p>
+          <ul>
+            <li>Your name and contact information</li>
+            <li>Donation amount</li>
+            <li>Credit or debit card information</li>
+            <li>Whether you'd like a one-time or recurring gift</li>
+          </ul>
+        </div>
+        <button class="btn btn-teal modal-btn" onclick="closeModal('phoneModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MAIL MODAL ========== -->
+  <div class="modal-overlay" id="mailModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Mail Your Donation</h3>
+        <p>Send your gift by postal mail</p>
+        <button class="modal-close" onclick="closeModal('mailModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section">
+          <h4>Mailing Address</h4>
+          <div class="address-block">
+            <p>Continued Blessing Senior Delivery, LLC<br>
+            Attn: The Blessing Fund<br>
+            309 Court Ave Ste 820 #548214<br>
+            Des Moines, IA 50309</p>
+          </div>
+        </div>
+        <div class="modal-section">
+          <h4>Check Instructions</h4>
+          <ul>
+            <li>Make checks payable to <strong>"Continued Blessing Senior Delivery, LLC"</strong></li>
+            <li>Write <strong>"The Blessing Fund"</strong> in the memo line</li>
+            <li>Include your name and return address for your tax receipt</li>
+            <li>Mail to the address above</li>
+          </ul>
+        </div>
+        <div class="modal-section">
+          <p style="font-size:0.85rem;"><strong>Note:</strong> Please do not send cash by mail. Checks and money orders only. You will receive a tax-deductible receipt within 2 weeks of your donation being received.</p>
+        </div>
+        <button class="btn btn-teal modal-btn" onclick="closeModal('mailModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== CORPORATE MODAL ========== -->
+  <div class="modal-overlay" id="corporateModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Corporate Giving</h3>
+        <p>Partner with us to support seniors</p>
+        <button class="modal-close" onclick="closeModal('corporateModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section">
+          <h4>Ways to Partner</h4>
+          <ul>
+            <li><strong>Corporate Sponsorships</strong> — Fund specific programs or events</li>
+            <li><strong>Matching Gift Programs</strong> — Double your employees' impact</li>
+            <li><strong>Employee Giving Campaigns</strong> — Organize workplace fundraising</li>
+            <li><strong>In-Kind Donations</strong> — Donate goods or services</li>
+            <li><strong>Volunteer Programs</strong> — Team building through service</li>
+          </ul>
+        </div>
+        <div class="modal-section">
+          <h4>Contact Our Team</h4>
+          <p>To discuss corporate partnership opportunities, please reach out:</p>
+          <p style="margin-top:12px;"><strong>Phone:</strong> <a href="tel:5159813565" style="color: var(--teal);">(515) 981-3565</a></p>
+          <p><strong>Email:</strong> <a href="mailto:cbds@continuedblessings.org" style="color: var(--teal);">cbds@continuedblessings.org</a></p>
+        </div>
+        <button class="btn btn-teal modal-btn" onclick="closeModal('corporateModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== CONTACT MODAL ========== -->
+  <div class="modal-overlay" id="contactModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Contact Us</h3>
+        <p>We'd love to hear from you</p>
+        <button class="modal-close" onclick="closeModal('contactModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section" style="text-align:center;">
+          <div class="address-block" style="display:inline-block; text-align:left;">
+            <p><strong>Continued Blessing Senior Delivery, LLC</strong><br>
+            Attn: The Blessing Fund<br>
+            309 Court Ave Ste 820 #548214<br>
+            Des Moines, IA 50309</p>
+          </div>
+        </div>
+        <div class="modal-section" style="text-align:center;">
+          <p><strong>Phone:</strong> <a href="tel:5159813565" style="color: var(--teal); font-weight:700;">(515) 981-3565</a></p>
+          <p><strong>Email:</strong> <a href="mailto:cbds@continuedblessings.org" style="color: var(--teal); font-weight:700;">cbds@continuedblessings.org</a></p>
+        </div>
+        <button class="btn btn-teal modal-btn" onclick="closeModal('contactModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== JAVASCRIPT ========== -->
+  <script>
+    // Modal functions
+    function openSetupModal(amount) {
+      document.getElementById('setupModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function openPhoneModal() {
+      document.getElementById('phoneModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function openMailModal() {
+      document.getElementById('mailModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function openCorporateModal() {
+      document.getElementById('corporateModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function openContactModal() {
+      document.getElementById('contactModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    document.querySelectorAll('.modal-overlay').forEach(function(overlay) {
+      overlay.addEventListener('click', function(e) {
+        if (e.target === this) {
+          this.classList.remove('active');
+          document.body.style.overflow = '';
+        }
+      });
+    });
+
+    // FAQ toggle
+    function toggleFaq(el) {
+      el.parentElement.classList.toggle('active');
+    }
+
+    // Mobile toggle
+    function toggleMobile() {
+      const nav = document.querySelector('.nav-links');
+      nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+      if (nav.style.display === 'flex') {
+        nav.style.position = 'absolute';
+        nav.style.top = '72px';
+        nav.style.left = '0';
+        nav.style.right = '0';
+        nav.style.flexDirection = 'column';
+        nav.style.background = 'linear-gradient(135deg, #2c6b6b 0%, #1d4f4f 100%)';
+        nav.style.padding = '20px';
+        nav.style.gap = '16px';
+        nav.style.boxShadow = '0 10px 30px rgba(0,0,0,0.3)';
+      }
+    }
+
+    // Scroll animation observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.animate-on-scroll').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href !== '#') {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    });
+
+    // Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-overlay.active').forEach(function(m) {
+          m.classList.remove('active');
+        });
+        document.body.style.overflow = '';
+      }
+    });
+  </script>
+</body>
+</html>
